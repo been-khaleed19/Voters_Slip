@@ -177,6 +177,28 @@ button{
   font-weight:bold;
   word-wrap:break-word;
 }
+.error{
+  color:#ff5252;
+  font-size:12px;
+  text-align:left;
+  margin-top:2px;
+  min-height:16px;
+}
+
+.input-error{
+  outline:2px solid #ff5252;
+}
+
+
+.vin{
+  position:absolute;
+  top:213px;
+  left:238px;
+  font-size:12px;
+  font-weight:bold;
+  color:#000;
+}
+
 </style>
 </head>
 
@@ -193,6 +215,8 @@ button{
     <input id="delim1" placeholder="Delim1">
     <input id="delim2" placeholder="Delim2">
     <input id="address" placeholder="Address">
+   <input id="vin" placeholder="VIN (0000 0000 0000)" maxlength="14">
+<div id="vinError" class="error"></div>
 
     <label class="file-input">
       <span id="fileText">Set Image</span>
@@ -218,6 +242,7 @@ button{
     <div class="delim2" id="sWard"></div>
     <div class="address" id="sAddress"></div>
   </div>
+  <div class="vin" id="sVin"></div> 
 
   <button onclick="downloadSlip()">Download</button>
   <button onclick="closeModal()">Back</button>
@@ -236,31 +261,78 @@ const generateBtn=document.querySelector(".generate");
 
 let imageReady=false;
 
-function checkForm(){
+
+
+function validateVIN(){
+
+  let value = vinInput.value.replace(/\D/g,'');
+
+  if(value.length > 12){
+    value = value.slice(0,12);
+  }
+
+  let formatted = value.match(/.{1,4}/g)?.join(' ') || '';
+  vinInput.value = formatted;
+
+  if(value.length === 0){
+    vinError.textContent = '';
+    vinInput.classList.remove('input-error');
+    return false;
+  }
+
+  if(/^0{12}$/.test(value)){
+    vinError.textContent = 'VIN cannot be all zeros.';
+    vinInput.classList.add('input-error');
+    return false;
+  }
+
+  if(value.length < 12){
+    vinError.textContent = 'VIN must contain exactly 12 digits.';
+    vinInput.classList.add('input-error');
+    return false;
+  }
+
+  vinError.textContent = '';
+  vinInput.classList.remove('input-error');
+  return true;
+}
+
+   function checkForm(){
+
   const name=nameInput.value.trim();
   const delim1=delim1Input.value.trim();
   const delim2=delim2Input.value.trim();
   const address=addressInput.value.trim();
 
-  if(name && delim1 && delim2 && address && imageReady){
+  const vinValid = validateVIN();
+
+  if(name && delim1 && delim2 && address && imageReady && vinValid){
     generateBtn.classList.add("active");
   }else{
     generateBtn.classList.remove("active");
   }
 }
 
+
 const nameInput=document.getElementById("name");
 const delim1Input=document.getElementById("delim1");
 const delim2Input=document.getElementById("delim2");
 const addressInput=document.getElementById("address");
+const vinInput=document.getElementById("vin");
+const vinError=document.getElementById("vinError"); 
 
-[nameInput,delim1Input,delim2Input,addressInput].forEach(input=>{
+[nameInput,delim1Input,delim2Input,addressInput,vinInput].forEach(input=>{ 
 input.addEventListener("input",()=>{
 input.value=input.value.toUpperCase();
 checkForm();
 resetBtn.style.display=[...inputs].some(i=>i.value)?"block":"none";
 });
 });
+
+vinInput.addEventListener("input",()=>{
+  validateVIN();
+  checkForm();
+}); 
 
 photo.addEventListener("change",()=>{
 const file=photo.files[0];
@@ -289,8 +361,10 @@ document.getElementById("sName").innerText=nameInput.value;
 document.getElementById("sLga").innerText=delim1Input.value;
 document.getElementById("sWard").innerText=delim2Input.value;
 document.getElementById("sAddress").innerText=addressInput.value;
+document.getElementById("sVin").innerText = vinInput.value; 
 
 document.getElementById("modal").style.display="flex";
+
 }
 
 /* 🔥 FINAL DOWNLOAD FIX */
@@ -315,7 +389,10 @@ imageReady=false;
 generateBtn.classList.remove("active");
 resetBtn.style.display="none";
 }
+
+ 
 </script>
 
 </body>
 </html>
+ 
