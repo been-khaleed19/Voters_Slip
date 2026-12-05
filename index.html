@@ -294,17 +294,144 @@ button:disabled{
     transform-origin:top left;
   }
 }
+
+
+
+
+/* =================================
+   SECRET WORD SECURITY SCREEN
+================================= */
+
+#securityScreen{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle,#0f2027,#203a43,#2c5364);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:99999;
+}
+
+.security-box{
+  width:100%;
+  max-width:400px;
+  padding:30px 25px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(18px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  text-align:center;
+}
+
+.security-icon{
+  font-size:50px;
+  margin-bottom:15px;
+}
+
+.security-box h2{
+  font-size:24px;
+  margin-bottom:10px;
+  color:#00ffcc;
+}
+
+.security-box p{
+  font-size:14px;
+  margin-bottom:15px;
+}
+
+.security-box input{
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:10px;
+  background:rgba(255,255,255,0.15);
+  color:white;
+  outline:none;
+  margin-bottom:10px;
+}
+
+.security-box input::placeholder{
+  color:rgba(255,255,255,0.65);
+}
+
+.security-box button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:20px;
+  background:linear-gradient(45deg,#00ffcc,#00c853);
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#securityMessage{
+  margin-top:15px;
+  font-size:14px;
+  font-weight:bold;
+  min-height:20px;
+}
+
+.security-denied{
+  color:#ff5252;
+}
+
+.security-granted{
+  color:#00ff88;
+}
+
+
+  
+
+  
 </style>
 </head>
 
 <body>
 
+
+
+<!-- SECRET WORD SECURITY SCREEN -->
+<div id="securityScreen">
+
+  <div class="security-box">
+
+    <div class="security-icon">🔐</div>
+
+    <h2>SECRET ACCESS</h2>
+
+    <p>What is the secret word?</p>
+
+    <input
+      type="password"
+      id="secretWord"
+      placeholder="Enter secret word"
+      autocomplete="off"
+    >
+
+    <button id="unlockBtn" onclick="checkSecret()">
+      UNLOCK APPLICATION
+    </button>
+
+    <div id="securityMessage"></div>
+
+  </div>
+
+</div>
+
+
+
+  
 <header>
   <h1>
     <span>VO</span><span>TE</span><span>RS</span> CARD SLIP Generator
   </h1>
   <p style="font-size:11px;margin-top:8px;color:#ffcc80;">
-    DEMONSTRATION ONLY - NOT AN OFFICIAL DOCUMENT{version 3.4} 
+    DEMONSTRATION ONLY - NOT AN OFFICIAL DOCUMENT{version 3.5} 
   </p>
 </header>
 
@@ -423,6 +550,68 @@ button:disabled{
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <script>
+
+
+
+
+/* =================================
+   SECRET WORD SECURITY
+================================= */
+
+const SECRET_WORD = "hands";
+
+function checkSecret(){
+
+  const input = document.getElementById("secretWord");
+
+  const message = document.getElementById("securityMessage");
+
+  const enteredWord = input.value.trim().toLowerCase();
+
+  if(enteredWord === SECRET_WORD){
+
+    message.textContent = "ACCESS GRANTED";
+
+    message.className = "security-granted";
+
+    document.getElementById("unlockBtn").disabled = true;
+
+    setTimeout(() => {
+
+      document.getElementById("securityScreen").style.display = "none";
+
+    }, 800);
+
+  }else{
+
+    message.textContent = "ACCESS DENIED";
+
+    message.className = "security-denied";
+
+    input.value = "";
+
+    input.focus();
+
+  }
+
+}
+
+/* Allow Enter key to submit */
+
+document.getElementById("secretWord").addEventListener("keydown", function(e){
+
+  if(e.key === "Enter"){
+
+    checkSecret();
+
+  }
+
+});
+
+
+
+
+  
 
 /* =================================
    ELEMENT REFERENCES
