@@ -198,7 +198,24 @@ button:disabled{
   font-weight:bold;
   color:#000;
 }
+  .dov{
+  position:absolute;
+  top:133px;
+  left:370px;
+  font-size:14px;
+  font-weight:bold;
+  color:#000;
+}
 
+  .code{
+  position:absolute;
+  top:143px;
+  left:370px;
+  font-size:14px;
+  font-weight:bold;
+  color:#000;
+}
+  
 .delim2{
   position:absolute;
   top:142px;
@@ -299,6 +316,10 @@ button:disabled{
 
     <input id="delim1" placeholder="Delim1">
 
+<input id="dov" placeholder="Date Of Birth">
+    
+    <input id="code" placeholder="Code">
+    
     <input id="delim2" placeholder="Delim2">
 
     <input id="address" placeholder="Address">
@@ -360,6 +381,10 @@ button:disabled{
 
     <div class="delim1" id="sLga"></div>
 
+    <div class="dov" id="sdov"></div>
+
+    <div class="code" id="scode"></div>
+
     <div class="delim2" id="sWard"></div>
 
     <div class="address" id="sAddress"></div>
@@ -415,6 +440,8 @@ const photoPreview = document.getElementById("photoPreview");
 
 const nameInput = document.getElementById("name");
 const delim1Input = document.getElementById("delim1");
+  const dovInput = document.getElementById("dov");
+  const codeInput = document.getElementById("code");
 const delim2Input = document.getElementById("delim2");
 const addressInput = document.getElementById("address");
 const vinInput = document.getElementById("vin");
@@ -489,6 +516,8 @@ function checkForm(){
 
   const name = nameInput.value.trim();
   const delim1 = delim1Input.value.trim();
+  const dov = dovInput.value.trim();
+  const code = codeInput.value.trim();
   const delim2 = delim2Input.value.trim();
   const address = addressInput.value.trim();
 
@@ -497,6 +526,8 @@ function checkForm(){
   const formValid =
     name &&
     delim1 &&
+    dov &&
+    code &&
     delim2 &&
     address &&
     imageReady &&
@@ -678,6 +709,12 @@ function generateSlip(){
 
   document.getElementById("sLga").innerText =
     delim1Input.value.trim();
+
+    document.getElementById("sdov").innerText =
+    dovInput.value.trim();
+
+    document.getElementById("scode").innerText =
+    codeInput.value.trim();
 
   document.getElementById("sWard").innerText =
     delim2Input.value.trim();
