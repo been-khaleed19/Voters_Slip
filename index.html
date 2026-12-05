@@ -198,7 +198,7 @@ button:disabled{
   font-weight:bold;
   color:#000;
 }
-  .dov{
+.dov{
   position:absolute;
   top:195px;
   left:237px;
@@ -207,7 +207,7 @@ button:disabled{
   color:#000;
 }
 
-  .code{
+.code{
   position:absolute;
   top:74px;
   left:70px;
@@ -215,7 +215,7 @@ button:disabled{
   font-weight:bold;
   color:#000;
 }
-  
+
 .delim2{
   position:absolute;
   top:129px;
@@ -294,9 +294,6 @@ button:disabled{
     transform-origin:top left;
   }
 }
-
-
-
 
 /* =================================
    SECRET WORD SECURITY SCREEN
@@ -384,16 +381,10 @@ button:disabled{
   color:#00ff88;
 }
 
-
-  
-
-  
 </style>
 </head>
 
 <body>
-
-
 
 <!-- SECRET WORD SECURITY SCREEN -->
 <div id="securityScreen">
@@ -423,15 +414,12 @@ button:disabled{
 
 </div>
 
-
-
-  
 <header>
   <h1>
     <span>VO</span><span>TE</span><span>RS</span> CARD SLIP Generator
   </h1>
   <p style="font-size:11px;margin-top:8px;color:#ffcc80;">
-    DEMONSTRATION ONLY - NOT AN OFFICIAL DOCUMENT{version 3.5} 
+    DEMONSTRATION ONLY - NOT AN OFFICIAL DOCUMENT{version 3.5}
   </p>
 </header>
 
@@ -443,10 +431,11 @@ button:disabled{
 
     <input id="delim1" placeholder="Delim1">
 
-<input id="dov" placeholder="Date Of Birth">
-    
+    <!-- UPDATED: DATE PICKER -->
+    <input type="date" id="dov">
+
     <input id="code" placeholder="Code">
-    
+
     <input id="delim2" placeholder="Delim2">
 
     <input id="address" placeholder="Address">
@@ -551,9 +540,6 @@ button:disabled{
 
 <script>
 
-
-
-
 /* =================================
    SECRET WORD SECURITY
 ================================= */
@@ -608,11 +594,6 @@ document.getElementById("secretWord").addEventListener("keydown", function(e){
 
 });
 
-
-
-
-  
-
 /* =================================
    ELEMENT REFERENCES
 ================================= */
@@ -629,8 +610,8 @@ const photoPreview = document.getElementById("photoPreview");
 
 const nameInput = document.getElementById("name");
 const delim1Input = document.getElementById("delim1");
-  const dovInput = document.getElementById("dov");
-  const codeInput = document.getElementById("code");
+const dovInput = document.getElementById("dov");
+const codeInput = document.getElementById("code");
 const delim2Input = document.getElementById("delim2");
 const addressInput = document.getElementById("address");
 const vinInput = document.getElementById("vin");
@@ -644,13 +625,13 @@ const modal = document.getElementById("modal");
 const inputs = [
   nameInput,
   delim1Input,
+  dovInput,
   delim2Input,
   addressInput,
   vinInput
 ];
 
 let imageReady = false;
-
 
 /* =================================
    VIN VALIDATION
@@ -696,7 +677,6 @@ function validateVIN(){
   return true;
 }
 
-
 /* =================================
    FORM VALIDATION
 ================================= */
@@ -741,7 +721,6 @@ function checkForm(){
   resetBtn.style.display = hasContent ? "block" : "none";
 }
 
-
 /* =================================
    TEXT INPUT EVENTS
 ================================= */
@@ -761,7 +740,6 @@ inputs.forEach(input => {
   });
 
 });
-
 
 /* =================================
    IMAGE UPLOAD AND VALIDATION
@@ -866,6 +844,8 @@ photo.addEventListener("change", () => {
 
     imageReady = false;
 
+    fileText.innerText = "Set Image";
+
     checkForm();
 
   };
@@ -873,7 +853,6 @@ photo.addEventListener("change", () => {
   reader.readAsDataURL(file);
 
 });
-
 
 /* =================================
    GENERATE DEMO SLIP
@@ -899,10 +878,10 @@ function generateSlip(){
   document.getElementById("sLga").innerText =
     delim1Input.value.trim();
 
-    document.getElementById("sdov").innerText =
+  document.getElementById("sdov").innerText =
     dovInput.value.trim();
 
-    document.getElementById("scode").innerText =
+  document.getElementById("scode").innerText =
     codeInput.value.trim();
 
   document.getElementById("sWard").innerText =
@@ -919,7 +898,6 @@ function generateSlip(){
   modal.style.display = "flex";
 
 }
-
 
 /* =================================
    DOWNLOAD DEMO IMAGE
@@ -1044,7 +1022,6 @@ async function downloadSlip(){
 
 }
 
-
 /* =================================
    CLOSE MODAL
 ================================= */
@@ -1054,7 +1031,6 @@ function closeModal(){
   modal.style.display = "none";
 
 }
-
 
 /* =================================
    RESET FORM
@@ -1119,7 +1095,6 @@ function resetForm(){
   closeModal();
 
 }
-
 
 /* =================================
    INITIAL STATE
