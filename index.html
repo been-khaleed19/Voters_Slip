@@ -5,374 +5,276 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Demo Profile Card Generator</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
 
+<title>Voters Card Slip Generator - Demo</title>
+
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-body {
-  font-family: 'Montserrat', sans-serif;
-  background: radial-gradient(circle, #0f2027, #203a43, #2c5364);
-  color: #fff;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+body{
+  font-family:'Montserrat',sans-serif;
+  background:radial-gradient(circle,#0f2027,#203a43,#2c5364);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
 }
 
-header {
-  text-align: center;
-  padding: 30px 15px 10px;
+header{
+  text-align:center;
+  padding:30px 15px 10px;
 }
 
-header h1 {
-  font-size: clamp(22px, 5vw, 32px);
+header h1 span:nth-child(1){color:#00c853;}
+header h1 span:nth-child(2){color:#fff;}
+header h1 span:nth-child(3){color:#29b6f6;}
+
+.container{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  padding:20px;
 }
 
-header h1 span:nth-child(1) { color: #00c853; }
-header h1 span:nth-child(2) { color: #fff; }
-header h1 span:nth-child(3) { color: #29b6f6; }
-
-header p {
-  font-size: 11px;
-  margin-top: 8px;
-  color: #b0bec5;
-  letter-spacing: 2px;
+.left{
+  width:100%;
+  max-width:520px;
+  padding:25px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(18px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  text-align:center;
 }
 
-.container {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  padding: 20px;
+input{
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border-radius:10px;
+  border:none;
+  background:rgba(255,255,255,0.15);
+  color:#fff;
 }
 
-.left {
-  width: 100%;
-  max-width: 520px;
-  padding: 25px;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.08);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  text-align: center;
+input::placeholder{
+  color:rgba(255,255,255,0.75);
 }
 
-input {
-  width: 100%;
-  padding: 12px;
-  margin: 6px 0;
-  border-radius: 10px;
-  border: 1px solid rgba(255,255,255,0.08);
-  background: rgba(255,255,255,0.15);
-  color: #fff;
-  font-family: inherit;
-  outline: none;
+.file-input{
+  display:block;
+  width:100%;
+  margin-top:10px;
+  padding:10px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#ffc107,#ff9800);
+  cursor:pointer;
+  color:#000;
+  font-weight:bold;
 }
 
-input::placeholder {
-  color: #cfd8dc;
+.file-input input{
+  display:none;
 }
 
-input:focus {
-  border-color: #29b6f6;
+#smallPreview{
+  width:60px;
+  height:60px;
+  display:none;
+  margin:10px auto;
+  border-radius:8px;
+  object-fit:cover;
 }
 
-.file-input {
-  display: block;
-  width: 100%;
-  margin-top: 10px;
-  padding: 12px;
-  border-radius: 20px;
-  background: linear-gradient(135deg,#ffc107,#ff9800);
-  color: #000;
-  font-weight: bold;
-  cursor: pointer;
+button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:20px;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-.file-input input {
-  display: none;
+button:disabled{
+  opacity:0.5;
+  cursor:not-allowed;
 }
 
-#smallPreview {
-  width: 60px;
-  height: 60px;
-  display: none;
-  margin: 10px auto;
-  border-radius: 8px;
-  object-fit: cover;
+.generate{
+  background:linear-gradient(45deg,#00ffcc,#00c853);
+  color:#000;
+  opacity:0.5;
+  pointer-events:none;
 }
 
-.error {
-  color: #ff5252;
-  font-size: 12px;
-  text-align: left;
-  margin-top: 2px;
-  min-height: 16px;
+.generate.active{
+  opacity:1;
+  pointer-events:auto;
 }
 
-.input-error {
-  outline: 2px solid #ff5252;
+.reset{
+  background:#ff5252;
+  color:#fff;
+  display:none;
 }
 
-.generate,
-.reset {
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border-radius: 20px;
-  border: none;
-  font-weight: bold;
-  font-family: inherit;
-  cursor: pointer;
+.error{
+  color:#ff5252;
+  font-size:12px;
+  text-align:left;
+  margin-top:2px;
+  min-height:16px;
 }
 
-.generate {
-  background: linear-gradient(45deg,#00ffcc,#00c853);
-  color: #000;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.generate.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.reset {
-  background: #ff5252;
-  color: #fff;
-  display: none;
-}
-
-button:disabled {
-  cursor: not-allowed;
+.input-error{
+  outline:2px solid #ff5252;
 }
 
 /* MODAL */
 
-#modal {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.93);
-  display: none;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  padding: 15px;
-  overflow-y: auto;
-  z-index: 1000;
+#modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:15px;
+  overflow:auto;
+  z-index:1000;
 }
 
-.modal-content {
-  width: 100%;
-  max-width: 650px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+/* SLIP - ORIGINAL DIMENSIONS PRESERVED */
+
+#slip{
+  width:600px;
+  height:350px;
+  position:relative;
+  background:white;
+  flex-shrink:0;
 }
 
-/* FICTIONAL DEMO CARD */
-
-#slip {
-  width: 600px;
-  max-width: 100%;
-  aspect-ratio: 12 / 7;
-  position: relative;
-  overflow: hidden;
-  background: #fff;
-  color: #111;
-  border-radius: 12px;
-  font-family: 'Montserrat', sans-serif;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+#frame{
+  position:absolute;
+  width:100%;
+  height:100%;
 }
 
-.card-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 19%;
-  background: linear-gradient(110deg,#0f2027,#203a43,#2c5364);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 4px;
+#photoPreview{
+  position:absolute;
+  top:115px;
+  left:40px;
+  width:181px;
+  height:212px;
+  object-fit:cover;
 }
 
-.card-header h2 {
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(10px, 2.5vw, 19px);
-  letter-spacing: 2px;
+/* TEXT - ORIGINAL POSITIONS PRESERVED */
+
+.name{
+  position:absolute;
+  top:163px;
+  left:237px;
+  font-size:16px;
+  font-weight:bold;
+  color:#000;
 }
 
-.card-header p {
-  font-size: clamp(6px, 1.3vw, 9px);
-  letter-spacing: 2px;
-  color: #80deea;
+.delim1{
+  position:absolute;
+  top:123px;
+  left:370px;
+  font-size:14px;
+  font-weight:bold;
+  color:#000;
 }
 
-#photoPreview {
-  position: absolute;
-  top: 32.8%;
-  left: 6.67%;
-  width: 30.17%;
-  height: 60.57%;
-  object-fit: cover;
-  border: 3px solid #203a43;
-  border-radius: 5px;
+.delim2{
+  position:absolute;
+  top:142px;
+  left:240px;
+  font-size:12px;
+  color:#000;
 }
 
-.card-label {
-  position: absolute;
-  left: 42%;
-  font-size: clamp(7px, 1.8vw, 11px);
-  font-weight: 800;
-  color: #607d8b;
-  letter-spacing: 1px;
+.address{
+  position:absolute;
+  top:295px;
+  left:238px;
+  font-size:12px;
+  color:#000;
+  max-width:300px;
+  line-height:1.2;
+  font-weight:bold;
+  word-wrap:break-word;
 }
 
-.card-value {
-  position: absolute;
-  left: 42%;
-  right: 4%;
-  font-size: clamp(9px, 2.3vw, 15px);
-  font-weight: 800;
-  color: #111;
-  overflow-wrap: anywhere;
+.vin{
+  position:absolute;
+  top:213px;
+  left:238px;
+  font-size:12px;
+  font-weight:bold;
+  color:#000;
 }
 
-.name-label {
-  top: 30%;
+/* DEMO IDENTIFICATION */
+
+#demoWatermark{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) rotate(-25deg);
+  font-size:37px;
+  font-weight:800;
+  color:rgba(220,0,0,0.24);
+  border:4px solid rgba(220,0,0,0.24);
+  padding:8px 15px;
+  white-space:nowrap;
+  z-index:10;
+  pointer-events:none;
 }
 
-.name {
-  top: 35%;
+#demoBanner{
+  position:absolute;
+  top:8px;
+  right:8px;
+  background:#c62828;
+  color:white;
+  padding:5px 9px;
+  font-size:10px;
+  font-weight:800;
+  z-index:11;
+  pointer-events:none;
 }
 
-.delim1-label {
-  top: 46%;
+#downloadStatus{
+  color:#fff;
+  font-size:13px;
+  text-align:center;
+  margin-top:8px;
+  min-height:18px;
 }
 
-.delim1 {
-  top: 51%;
-}
+/* SMALL SCREEN PREVIEW */
 
-.delim2-label {
-  top: 61%;
-}
-
-.delim2 {
-  top: 66%;
-}
-
-.address-label {
-  top: 76%;
-}
-
-.address {
-  top: 81%;
-  line-height: 1.3;
-}
-
-.vin-label {
-  top: 90%;
-}
-
-.vin {
-  top: 94%;
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(7px, 1.8vw, 11px);
-  letter-spacing: 1px;
-}
-
-/* DEMO WATERMARK */
-
-.demo-watermark {
-  position: absolute;
-  top: 48%;
-  left: 50%;
-  transform: translate(-50%,-50%) rotate(-25deg);
-  width: 120%;
-  text-align: center;
-  font-size: clamp(18px, 5vw, 34px);
-  font-weight: 800;
-  color: rgba(220,0,0,0.17);
-  border-top: 3px solid rgba(220,0,0,0.17);
-  border-bottom: 3px solid rgba(220,0,0,0.17);
-  letter-spacing: 4px;
-  pointer-events: none;
-  z-index: 5;
-  white-space: nowrap;
-}
-
-.demo-footer {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 5%;
-  background: #203a43;
-}
-
-.modal-buttons {
-  width: 100%;
-  max-width: 400px;
-  display: flex;
-  gap: 10px;
-}
-
-.modal-buttons button {
-  flex: 1;
-  padding: 12px;
-  border: none;
-  border-radius: 20px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.download {
-  background: #00c853;
-  color: #000;
-}
-
-.back {
-  background: #ff5252;
-  color: white;
-}
-
-.notice {
-  text-align: center;
-  font-size: 11px;
-  color: #ffcc80;
-  margin-top: 12px;
-  line-height: 1.5;
-}
-
-/* MOBILE */
-
-@media(max-width: 480px) {
-  .left {
-    padding: 18px;
+@media(max-width:650px){
+  #modal{
+    align-items:flex-start;
   }
 
-  #modal {
-    justify-content: flex-start;
-    padding-top: 30px;
-  }
-
-  .modal-buttons {
-    max-width: 100%;
+  #slip{
+    transform-origin:top left;
   }
 }
 </style>
@@ -382,54 +284,63 @@ button:disabled {
 
 <header>
   <h1>
-    <span>VO</span><span>TE</span><span>RS</span>
-    CARD DEMO
+    <span>VO</span><span>TE</span><span>RS</span> CARD SLIP Generator
   </h1>
-  <p>FICTIONAL PROFILE CARD GENERATOR</p>
+  <p style="font-size:11px;margin-top:8px;color:#ffcc80;">
+    DEMONSTRATION ONLY - NOT AN OFFICIAL DOCUMENT
+  </p>
 </header>
 
 <div class="container">
 
   <div class="left">
 
-    <input id="name" placeholder="Full Name" autocomplete="off">
+    <input id="name" placeholder="Full Name">
 
-    <input id="delim1" placeholder="Delim1" autocomplete="off">
+    <input id="delim1" placeholder="Delim1">
 
-    <input id="delim2" placeholder="Delim2" autocomplete="off">
+    <input id="delim2" placeholder="Delim2">
 
-    <input id="address" placeholder="Address" autocomplete="off">
+    <input id="address" placeholder="Address">
 
     <input
       id="vin"
-      placeholder="Demo ID (0000 0000 0000)"
+      placeholder="Demo VIN (0000 0000 0000)"
       maxlength="14"
       inputmode="numeric"
-      autocomplete="off"
     >
 
     <div id="vinError" class="error"></div>
 
     <label class="file-input">
       <span id="fileText">Set Image</span>
-      <input type="file" id="photo" accept="image/*">
+      <input
+        type="file"
+        id="photo"
+        accept="image/*"
+      >
     </label>
 
     <div id="photoError" class="error"></div>
 
-    <img id="smallPreview" alt="Image preview">
+    <img id="smallPreview" alt="Uploaded image preview">
 
-    <button class="generate" id="generateBtn" type="button">
-      Generate Demo Card
+    <button
+      class="generate"
+      id="generateBtn"
+      onclick="generateSlip()"
+      disabled
+    >
+      Generate Slip
     </button>
 
-    <button class="reset" id="resetBtn" type="button">
+    <button
+      class="reset"
+      id="resetBtn"
+      onclick="resetForm()"
+    >
       Reset
     </button>
-
-    <p class="notice">
-      DEMONSTRATION ONLY — NOT AN OFFICIAL VOTER DOCUMENT.
-    </p>
 
   </div>
 
@@ -439,65 +350,68 @@ button:disabled {
 
 <div id="modal">
 
-  <div class="modal-content">
+  <div id="slip">
 
-    <div id="slip">
+    <img src="frame.png" id="frame" alt="Demo frame">
 
-      <div class="card-header">
-        <h2>DEMO PROFILE CARD</h2>
-        <p>FICTIONAL SAMPLE DOCUMENT</p>
-      </div>
+    <img id="photoPreview" alt="Demo photo">
 
-      <img id="photoPreview" alt="Profile photo">
+    <div class="name" id="sName"></div>
 
-      <div class="card-label name-label">FULL NAME</div>
-      <div class="card-value name" id="sName"></div>
+    <div class="delim1" id="sLga"></div>
 
-      <div class="card-label delim1-label">DELIM 1</div>
-      <div class="card-value delim1" id="sLga"></div>
+    <div class="delim2" id="sWard"></div>
 
-      <div class="card-label delim2-label">DELIM 2</div>
-      <div class="card-value delim2" id="sWard"></div>
+    <div class="address" id="sAddress"></div>
 
-      <div class="card-label address-label">ADDRESS</div>
-      <div class="card-value address" id="sAddress"></div>
+    <!-- VIN IS NOW INSIDE THE SLIP -->
 
-      <div class="card-label vin-label">DEMO ID</div>
-      <div class="card-value vin" id="sVin"></div>
+    <div class="vin" id="sVin"></div>
 
-      <div class="demo-watermark">
-        NOT OFFICIAL • SAMPLE
-      </div>
+    <!-- VISIBLE DEMO WATERMARK -->
 
-      <div class="demo-footer"></div>
-
+    <div id="demoWatermark">
+      DEMO ONLY
     </div>
 
-    <div class="modal-buttons">
-
-      <button class="download" id="downloadBtn" type="button">
-        Download PNG
-      </button>
-
-      <button class="back" id="backBtn" type="button">
-        Back
-      </button>
-
+    <div id="demoBanner">
+      NOT OFFICIAL
     </div>
 
   </div>
 
-</div>
+  <button
+    id="downloadBtn"
+    onclick="downloadSlip()"
+  >
+    Download Demo Image
+  </button>
 
-<!-- HTML2CANVAS -->
+  <button onclick="closeModal()">
+    Back
+  </button>
+
+  <div id="downloadStatus"></div>
+
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <script>
 
-// ====================================
-// GET ELEMENTS
-// ====================================
+/* =================================
+   ELEMENT REFERENCES
+================================= */
+
+const photo = document.getElementById("photo");
+const preview = document.getElementById("smallPreview");
+const fileText = document.getElementById("fileText");
+
+const resetBtn = document.getElementById("resetBtn");
+const generateBtn = document.getElementById("generateBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+
+const photoPreview = document.getElementById("photoPreview");
 
 const nameInput = document.getElementById("name");
 const delim1Input = document.getElementById("delim1");
@@ -507,41 +421,36 @@ const vinInput = document.getElementById("vin");
 
 const vinError = document.getElementById("vinError");
 const photoError = document.getElementById("photoError");
-
-const photo = document.getElementById("photo");
-const preview = document.getElementById("smallPreview");
-const photoPreview = document.getElementById("photoPreview");
-
-const fileText = document.getElementById("fileText");
-
-const generateBtn = document.getElementById("generateBtn");
-const resetBtn = document.getElementById("resetBtn");
+const downloadStatus = document.getElementById("downloadStatus");
 
 const modal = document.getElementById("modal");
-const slip = document.getElementById("slip");
-const downloadBtn = document.getElementById("downloadBtn");
-const backBtn = document.getElementById("backBtn");
+
+const inputs = [
+  nameInput,
+  delim1Input,
+  delim2Input,
+  addressInput,
+  vinInput
+];
 
 let imageReady = false;
 
 
-// ====================================
-// VIN VALIDATION
-// ====================================
+/* =================================
+   VIN VALIDATION
+================================= */
 
-function validateVIN() {
+function validateVIN(){
 
   let value = vinInput.value.replace(/\D/g, "");
 
-  // Maximum 12 digits
   value = value.slice(0, 12);
 
-  // Format into groups of four
   const formatted = value.match(/.{1,4}/g)?.join(" ") || "";
 
   vinInput.value = formatted;
 
-  if (value.length === 0) {
+  if(value.length === 0){
 
     vinError.textContent = "";
     vinInput.classList.remove("input-error");
@@ -549,17 +458,17 @@ function validateVIN() {
     return false;
   }
 
-  if (/^0{12}$/.test(value)) {
+  if(/^0{12}$/.test(value)){
 
-    vinError.textContent = "Demo ID cannot contain only zeros.";
+    vinError.textContent = "Demo number cannot be all zeros.";
     vinInput.classList.add("input-error");
 
     return false;
   }
 
-  if (value.length < 12) {
+  if(value.length < 12){
 
-    vinError.textContent = "Demo ID must contain exactly 12 digits.";
+    vinError.textContent = "Enter exactly 12 digits.";
     vinInput.classList.add("input-error");
 
     return false;
@@ -572,11 +481,11 @@ function validateVIN() {
 }
 
 
-// ====================================
-// FORM VALIDATION
-// ====================================
+/* =================================
+   FORM VALIDATION
+================================= */
 
-function checkForm() {
+function checkForm(){
 
   const name = nameInput.value.trim();
   const delim1 = delim1Input.value.trim();
@@ -585,7 +494,7 @@ function checkForm() {
 
   const vinValid = validateVIN();
 
-  const allValid =
+  const formValid =
     name &&
     delim1 &&
     delim2 &&
@@ -593,37 +502,39 @@ function checkForm() {
     imageReady &&
     vinValid;
 
-  generateBtn.classList.toggle("active", Boolean(allValid));
+  if(formValid){
 
-  resetBtn.style.display = [
-    nameInput.value,
-    delim1Input.value,
-    delim2Input.value,
-    addressInput.value,
-    vinInput.value,
-    photo.value
-  ].some(value => value) ? "block" : "none";
+    generateBtn.classList.add("active");
+    generateBtn.disabled = false;
 
-  return Boolean(allValid);
+  }else{
+
+    generateBtn.classList.remove("active");
+    generateBtn.disabled = true;
+
+  }
+
+  const hasContent =
+    inputs.some(input => input.value.trim() !== "") ||
+    photo.files.length > 0;
+
+  resetBtn.style.display = hasContent ? "block" : "none";
 }
 
 
-// ====================================
-// INPUT EVENTS
-// ====================================
+/* =================================
+   TEXT INPUT EVENTS
+================================= */
 
-const textInputs = [
-  nameInput,
-  delim1Input,
-  delim2Input,
-  addressInput
-];
-
-textInputs.forEach(input => {
+inputs.forEach(input => {
 
   input.addEventListener("input", () => {
 
-    input.value = input.value.toUpperCase();
+    if(input !== vinInput){
+
+      input.value = input.value.toUpperCase();
+
+    }
 
     checkForm();
 
@@ -631,17 +542,10 @@ textInputs.forEach(input => {
 
 });
 
-vinInput.addEventListener("input", () => {
 
-  validateVIN();
-  checkForm();
-
-});
-
-
-// ====================================
-// IMAGE UPLOAD
-// ====================================
+/* =================================
+   IMAGE UPLOAD AND VALIDATION
+================================= */
 
 photo.addEventListener("change", () => {
 
@@ -650,38 +554,42 @@ photo.addEventListener("change", () => {
   imageReady = false;
 
   preview.style.display = "none";
+  preview.removeAttribute("src");
+  photoPreview.removeAttribute("src");
+
   photoError.textContent = "";
 
-  if (!file) {
+  if(!file){
 
-    photoPreview.removeAttribute("src");
-    fileText.textContent = "Set Image";
+    fileText.innerText = "Set Image";
 
     checkForm();
 
     return;
   }
 
-  // Accept image files only
-  if (!file.type.startsWith("image/")) {
+  /* Check image type */
+
+  if(!file.type.startsWith("image/")){
 
     photoError.textContent = "Please select a valid image.";
 
     photo.value = "";
-    fileText.textContent = "Set Image";
+    fileText.innerText = "Set Image";
 
     checkForm();
 
     return;
   }
 
-  // Maximum file size: 5 MB
-  if (file.size > 5 * 1024 * 1024) {
+  /* Check image size - maximum 5MB */
 
-    photoError.textContent = "Image must be smaller than 5 MB.";
+  if(file.size > 5 * 1024 * 1024){
+
+    photoError.textContent = "Image must not exceed 5MB.";
 
     photo.value = "";
-    fileText.textContent = "Set Image";
+    fileText.innerText = "Set Image";
 
     checkForm();
 
@@ -690,49 +598,51 @@ photo.addEventListener("change", () => {
 
   const reader = new FileReader();
 
-  reader.onload = async (e) => {
+  reader.onload = (e) => {
 
-    try {
+    const image = new Image();
 
-      const imageURL = e.target.result;
+    image.onload = () => {
 
-      // Wait until the browser can decode the image
-      const testImage = new Image();
+      preview.src = e.target.result;
 
-      testImage.src = imageURL;
-
-      await testImage.decode();
-
-      preview.src = imageURL;
-      photoPreview.src = imageURL;
+      photoPreview.src = e.target.result;
 
       preview.style.display = "block";
 
-      fileText.textContent = "Change Image";
+      fileText.innerText = "Change Image";
 
       imageReady = true;
 
+      photoError.textContent = "";
+
       checkForm();
 
-    } catch (error) {
+    };
 
-      photoError.textContent = "Unable to load this image. Try another.";
+    image.onerror = () => {
+
+      photoError.textContent = "Unable to read this image.";
 
       photo.value = "";
 
       imageReady = false;
 
-      fileText.textContent = "Set Image";
+      fileText.innerText = "Set Image";
 
       checkForm();
 
-    }
+    };
+
+    image.src = e.target.result;
 
   };
 
   reader.onerror = () => {
 
-    photoError.textContent = "Error reading image. Please try again.";
+    photoError.textContent = "Image upload failed. Try again.";
+
+    photo.value = "";
 
     imageReady = false;
 
@@ -745,206 +655,249 @@ photo.addEventListener("change", () => {
 });
 
 
-// ====================================
-// GENERATE DEMO CARD
-// ====================================
+/* =================================
+   GENERATE DEMO SLIP
+================================= */
 
-function generateSlip() {
+function generateSlip(){
 
-  if (!checkForm()) return;
+  if(!generateBtn.classList.contains("active")){
 
-  document.getElementById("sName").textContent =
+    return;
+  }
+
+  if(!imageReady){
+
+    return;
+  }
+
+  /* Transfer form information */
+
+  document.getElementById("sName").innerText =
     nameInput.value.trim();
 
-  document.getElementById("sLga").textContent =
+  document.getElementById("sLga").innerText =
     delim1Input.value.trim();
 
-  document.getElementById("sWard").textContent =
+  document.getElementById("sWard").innerText =
     delim2Input.value.trim();
 
-  document.getElementById("sAddress").textContent =
+  document.getElementById("sAddress").innerText =
     addressInput.value.trim();
 
-  document.getElementById("sVin").textContent =
-    vinInput.value;
+  document.getElementById("sVin").innerText =
+    vinInput.value.trim();
+
+  downloadStatus.textContent = "";
 
   modal.style.display = "flex";
 
 }
 
 
-// ====================================
-// DOWNLOAD PNG
-// ====================================
+/* =================================
+   DOWNLOAD DEMO IMAGE
+================================= */
 
-async function downloadSlip() {
+async function downloadSlip(){
 
-  if (typeof html2canvas === "undefined") {
+  if(!imageReady){
 
-    alert("Image generator could not load. Check your internet connection.");
+    downloadStatus.textContent = "Please upload an image first.";
+
+    return;
+  }
+
+  if(typeof html2canvas === "undefined"){
+
+    downloadStatus.textContent = "Image generator failed to load.";
 
     return;
   }
 
   downloadBtn.disabled = true;
-  downloadBtn.textContent = "Preparing PNG...";
 
-  try {
+  downloadBtn.textContent = "Preparing image...";
 
-    // Wait for fonts
-    if (document.fonts && document.fonts.ready) {
-      await document.fonts.ready;
+  downloadStatus.textContent = "Please wait...";
+
+  try{
+
+    const frame = document.getElementById("frame");
+
+    /* Wait for frame image */
+
+    if(!frame.complete){
+
+      await new Promise((resolve, reject) => {
+
+        frame.onload = resolve;
+
+        frame.onerror = reject;
+
+      });
+
     }
 
-    // Wait for profile image
-    if (photoPreview.decode) {
-      await photoPreview.decode();
+    if(!frame.naturalWidth){
+
+      throw new Error("frame.png could not be loaded.");
     }
 
-    // Capture only the card
-    const canvas = await html2canvas(slip, {
+    /* Wait for uploaded photo */
 
-      scale: 3,
+    await photoPreview.decode();
 
-      backgroundColor: "#ffffff",
+    /* Capture the original slip dimensions */
 
-      useCORS: true,
+    const canvas = await html2canvas(
+      document.getElementById("slip"),
+      {
+        scale: 3,
+        useCORS: true,
+        allowTaint: false,
+        backgroundColor: "#ffffff",
+        logging: false
+      }
+    );
 
-      logging: false
+    /* Convert canvas to PNG */
+
+    const blob = await new Promise((resolve, reject) => {
+
+      canvas.toBlob(result => {
+
+        if(result){
+
+          resolve(result);
+
+        }else{
+
+          reject(new Error("Could not create PNG image."));
+
+        }
+
+      }, "image/png");
 
     });
 
-    // Convert canvas into PNG
-    canvas.toBlob(blob => {
+    /* Create download link */
 
-      if (!blob) {
+    const url = URL.createObjectURL(blob);
 
-        alert("Unable to create PNG. Please try again.");
+    const link = document.createElement("a");
 
-        return;
-      }
+    link.href = url;
 
-      const url = URL.createObjectURL(blob);
+    link.download = "demo-voters-slip.png";
 
-      const link = document.createElement("a");
+    document.body.appendChild(link);
 
-      link.href = url;
+    link.click();
 
-      link.download = "Demo-Profile-Card.png";
+    link.remove();
 
-      document.body.appendChild(link);
+    URL.revokeObjectURL(url);
 
-      link.click();
+    downloadStatus.textContent = "Demo image download started.";
 
-      link.remove();
-
-      // Release temporary browser memory
-      setTimeout(() => {
-        URL.revokeObjectURL(url);
-      }, 1000);
-
-    }, "image/png");
-
-  } catch (error) {
+  }catch(error){
 
     console.error("Download error:", error);
 
-    alert("Something went wrong while generating the PNG.");
+    downloadStatus.textContent =
+      "Download failed. Check frame.png and try again.";
 
-  } finally {
+  }finally{
 
     downloadBtn.disabled = false;
-    downloadBtn.textContent = "Download PNG";
+
+    downloadBtn.textContent = "Download Demo Image";
 
   }
 
 }
 
 
-// ====================================
-// CLOSE MODAL
-// ====================================
+/* =================================
+   CLOSE MODAL
+================================= */
 
-function closeModal() {
+function closeModal(){
 
   modal.style.display = "none";
 
 }
 
-backBtn.addEventListener("click", closeModal);
 
+/* =================================
+   RESET FORM
+================================= */
 
-// ====================================
-// RESET FORM
-// ====================================
+function resetForm(){
 
-function resetForm() {
+  /* Clear text inputs */
 
-  // Clear all text inputs
-  textInputs.forEach(input => {
+  inputs.forEach(input => {
+
     input.value = "";
+
+    input.classList.remove("input-error");
+
   });
 
-  vinInput.value = "";
+  /* Clear selected image */
 
-  // Clear file input
   photo.value = "";
 
-  // Clear image previews
   preview.removeAttribute("src");
+
   photoPreview.removeAttribute("src");
 
   preview.style.display = "none";
 
-  // Reset image state
   imageReady = false;
 
-  // Reset labels
-  fileText.textContent = "Set Image";
+  fileText.innerText = "Set Image";
 
-  // Clear errors
+  /* Clear errors */
+
   vinError.textContent = "";
+
   photoError.textContent = "";
 
-  vinInput.classList.remove("input-error");
+  downloadStatus.textContent = "";
 
-  // Disable Generate
+  /* Reset buttons */
+
   generateBtn.classList.remove("active");
 
-  // Hide Reset
+  generateBtn.disabled = true;
+
   resetBtn.style.display = "none";
 
-  // Close modal
+  /* Clear generated information */
+
+  document.getElementById("sName").textContent = "";
+
+  document.getElementById("sLga").textContent = "";
+
+  document.getElementById("sWard").textContent = "";
+
+  document.getElementById("sAddress").textContent = "";
+
+  document.getElementById("sVin").textContent = "";
+
+  /* Close modal */
+
   closeModal();
 
 }
 
-resetBtn.addEventListener("click", resetForm);
 
-
-// ====================================
-// GENERATE BUTTON EVENT
-// ====================================
-
-generateBtn.addEventListener("click", generateSlip);
-
-
-// ====================================
-// KEYBOARD SUPPORT
-// ====================================
-
-document.addEventListener("keydown", (e) => {
-
-  if (e.key === "Escape" && modal.style.display === "flex") {
-
-    closeModal();
-
-  }
-
-});
-
-
-// INITIAL CHECK
+/* =================================
+   INITIAL STATE
+================================= */
 
 checkForm();
 
